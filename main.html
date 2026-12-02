@@ -294,6 +294,12 @@
           <p class="font-script text-3xl text-beige-600 mb-1">A Note From Us</p>
           <h2 class="text-3xl md:text-4xl font-serif font-semibold text-beige-900">Lời Nói Đầu</h2>
 
+          <!-- Lời chào cá nhân hóa theo tên người nhận (?to=...) -->
+          <div id="guest-greeting-badge" class="hidden mt-4 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-beige-100 border border-beige-300 text-beige-800 text-sm">
+            <span class="text-xs uppercase tracking-widest text-beige-600">Trân trọng kính mời:</span>
+            <strong id="guest-greeting-name" class="font-serif text-lg text-beige-900"></strong>
+          </div>
+
           <div class="w-12 h-[1px] bg-beige-400 mx-auto my-5"></div>
 
           <p class="font-serif italic text-lg md:text-xl text-beige-800 leading-relaxed max-w-2xl mx-auto">
@@ -952,7 +958,7 @@
           <p class="font-script text-3xl sm:text-4xl text-beige-100 mt-6 drop-shadow">Anh Nghĩa &amp; Ngọc Lam</p>
           <p class="text-[11px] text-beige-300 tracking-[0.3em] uppercase mt-1">Forever &amp; Always • 27.12.2026</p>
 
-          <a href="./index.html" class="inline-flex items-center gap-2 mt-6 px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-xs text-beige-100 tracking-wider transition">
+          <a id="replay-envelope-link" href="./index.html" class="inline-flex items-center gap-2 mt-6 px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-xs text-beige-100 tracking-wider transition">
             <span>✉️ Xem lại phong bì mở đầu</span>
           </a>
         </div>
@@ -1014,6 +1020,28 @@
   </button>
 
   <script>
+    // =====================================================================
+    // 0. HIỂN THỊ TÊN KHÁCH MỜI CÁ NHÂN HÓA (?to=... hoặc sessionStorage)
+    // =====================================================================
+    (function initGuestPersonalization() {
+      const params = new URLSearchParams(window.location.search);
+      let guestName = (params.get('to') || params.get('name') || '').trim();
+      if (!guestName) {
+        try { guestName = (sessionStorage.getItem('weddingGuestName') || '').trim(); } catch (e) {}
+      } else {
+        try { sessionStorage.setItem('weddingGuestName', guestName); } catch (e) {}
+      }
+
+      if (guestName) {
+        const badge = document.getElementById('guest-greeting-badge');
+        const nameEl = document.getElementById('guest-greeting-name');
+        const replayLink = document.getElementById('replay-envelope-link');
+        if (nameEl) nameEl.textContent = guestName;
+        if (badge) badge.classList.remove('hidden');
+        if (replayLink) replayLink.href = `./index.html?to=${encodeURIComponent(guestName)}`;
+      }
+    })();
+
     // =====================================================================
     // 1. HIỆU ỨNG DẠT ĐẾN KHI CUỘN (GPU INTERSECTION OBSERVER)
     // =====================================================================

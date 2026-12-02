@@ -304,6 +304,7 @@
       <div class="inner-letter text-center px-4">
         <span class="text-[9px] uppercase tracking-[0.3em] text-beige-500">Wedding Invitation</span>
         <p class="font-serif italic text-beige-800 text-base sm:text-lg mt-1 font-semibold">Trân Trọng Kính Mời</p>
+        <p id="letter-guest-name" class="font-serif font-bold text-beige-900 text-sm sm:text-base mt-0.5 truncate max-w-full"></p>
         <div class="w-8 h-[1px] bg-beige-400 my-1.5"></div>
         <p class="text-[11px] text-beige-600">Cùng chung vui ngày hạnh phúc</p>
       </div>
@@ -313,6 +314,11 @@
         <div class="envelope-pocket-left"></div>
         <div class="envelope-pocket-right"></div>
         <div class="envelope-pocket-bottom"></div>
+        <!-- Nhãn tên người nhận trên mặt ngoài phong bì -->
+        <div id="envelope-guest-badge" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 max-w-[85%] px-3.5 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-beige-300/90 shadow-sm text-center">
+          <span class="text-[10px] uppercase tracking-wider text-beige-600">Kính gửi:</span>
+          <strong id="envelope-guest-name" class="font-serif text-sm text-beige-900 ml-1"></strong>
+        </div>
       </div>
 
       <!-- Nắp phong bì 3D -->
@@ -367,6 +373,22 @@
     let opened = false;
     let redirectTimer = null;
 
+    // Đọc tên khách mời từ URL (?to=... hoặc ?name=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestName = (urlParams.get('to') || urlParams.get('name') || '').trim();
+    const letterGuestNameEl = document.getElementById('letter-guest-name');
+    const envelopeGuestBadge = document.getElementById('envelope-guest-badge');
+    const envelopeGuestNameEl = document.getElementById('envelope-guest-name');
+
+    if (guestName) {
+      if (letterGuestNameEl) letterGuestNameEl.textContent = guestName;
+      if (envelopeGuestNameEl) envelopeGuestNameEl.textContent = guestName;
+      if (envelopeGuestBadge) envelopeGuestBadge.classList.remove('hidden');
+      try { sessionStorage.setItem('weddingGuestName', guestName); } catch (e) {}
+    } else {
+      if (letterGuestNameEl) letterGuestNameEl.textContent = 'Quý Khách';
+    }
+
     function goToMainPage() {
       clearTimeout(redirectTimer);
       try {
@@ -378,7 +400,10 @@
       pageTransition.classList.remove('opacity-0');
       pageTransition.classList.add('opacity-100');
       setTimeout(() => {
-        window.location.href = './main.html';
+        const targetUrl = guestName
+          ? `./main.html?to=${encodeURIComponent(guestName)}`
+          : './main.html';
+        window.location.href = targetUrl;
       }, 650);
     }
 

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Link Thiệp Mời - Anh Nghĩa & Ngọc Lam</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: {
+              50: '#FDFBF7',
+              100: '#F7F2E9',
+              200: '#EFE6D5',
+              300: '#E2D2B8',
+              400: '#CEB693',
+              500: '#B5966D',
+              600: '#9A7B56',
+              700: '#7D6143',
+              800: '#5E4934',
+              900: '#3E3022',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #3E3022;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(226, 210, 184, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(206, 182, 147, 0.25) 0%, transparent 50%);
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen py-10 px-4 sm:px-6 antialiased selection:bg-beige-300 selection:text-beige-900">
+
+  <div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <p class="font-script text-3xl sm:text-4xl text-beige-600">Anh Nghĩa &amp; Ngọc Lam</p>
+      <h1 class="text-3xl sm:text-4xl font-serif font-bold text-beige-900 mt-1">Tạo Link Thiệp Mời Cá Nhân Hóa</h1>
+      <p class="text-beige-700 text-sm mt-2">
+        Nhập tên khách mời bên dưới để tạo đường link có ghi sẵn tên người nhận trên phong bì &amp; thiệp cưới
+      </p>
+    </div>
+
+    <!-- Card Tạo Link -->
+    <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-beige-300 shadow-lg p-6 sm:p-8 space-y-6">
+      
+      <!-- Ô nhập tên khách mời -->
+      <div>
+        <label for="guest-name-input" class="block text-sm font-medium text-beige-900 mb-2">
+          Tên người nhận hiển thị trên thiệp *
+        </label>
+        <input 
+          id="guest-name-input" 
+          type="text" 
+          maxlength="60"
+          placeholder="VD: Bạn Minh Anh, Anh Tuấn & Chị Hoa, Gia đình Bác Hùng..."
+          class="w-full px-4 py-3 bg-beige-50/80 border border-beige-300 rounded-xl text-beige-900 placeholder-beige-400 focus:outline-none focus:border-beige-600 focus:ring-2 focus:ring-beige-300/50 transition"
+        />
+
+        <!-- Nút gợi ý xưng hô nhanh -->
+        <div class="flex flex-wrap items-center gap-2 mt-3">
+          <span class="text-xs text-beige-600">Gợi ý nhanh:</span>
+          <button type="button" class="prefix-btn px-3 py-1 rounded-full bg-beige-100 hover:bg-beige-200 border border-beige-300 text-xs text-beige-800 transition cursor-pointer" data-prefix="Bạn ">+ Bạn</button>
+          <button type="button" class="prefix-btn px-3 py-1 rounded-full bg-beige-100 hover:bg-beige-200 border border-beige-300 text-xs text-beige-800 transition cursor-pointer" data-prefix="Anh ">+ Anh</button>
+          <button type="button" class="prefix-btn px-3 py-1 rounded-full bg-beige-100 hover:bg-beige-200 border border-beige-300 text-xs text-beige-800 transition cursor-pointer" data-prefix="Chị ">+ Chị</button>
+          <button type="button" class="prefix-btn px-3 py-1 rounded-full bg-beige-100 hover:bg-beige-200 border border-beige-300 text-xs text-beige-800 transition cursor-pointer" data-prefix="Em ">+ Em</button>
+          <button type="button" class="prefix-btn px-3 py-1 rounded-full bg-beige-100 hover:bg-beige-200 border border-beige-300 text-xs text-beige-800 transition cursor-pointer" data-prefix="Gia đình ">+ Gia đình</button>
+          <button type="button" class="prefix-btn px-3 py-1 rounded-full bg-beige-100 hover:bg-beige-200 border border-beige-300 text-xs text-beige-800 transition cursor-pointer" data-prefix="Vợ chồng ">+ Vợ chồng</button>
+        </div>
+      </div>
+
+      <!-- Xem trước cách hiển thị trên thiệp -->
+      <div class="bg-beige-50 rounded-2xl border border-dashed border-beige-400 p-4 text-center">
+        <span class="text-[11px] uppercase tracking-widest text-beige-500 block">Hiển thị trên phong bì &amp; thiệp</span>
+        <p class="font-serif text-lg sm:text-xl text-beige-900 mt-1">
+          Trân trọng kính mời: <strong id="preview-name" class="text-beige-700">Quý Khách</strong>
+        </p>
+      </div>
+
+      <!-- Đường link được tạo -->
+      <div>
+        <label for="generated-url" class="block text-xs font-medium uppercase tracking-wider text-beige-600 mb-1.5">
+          Đường link gửi khách mời
+        </label>
+        <input 
+          id="generated-url" 
+          type="text" 
+          readonly 
+          class="w-full px-4 py-2.5 bg-beige-100/70 border border-beige-300 rounded-xl text-xs sm:text-sm font-mono text-beige-800 focus:outline-none select-all"
+        />
+      </div>
+
+      <!-- Các nút thao tác -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button 
+          id="copy-link-btn" 
+          type="button"
+          class="px-4 py-3 rounded-xl bg-beige-600 hover:bg-beige-700 text-white text-sm font-medium shadow-sm transition active:scale-95 cursor-pointer"
+        >
+          📋 Sao chép Link
+        </button>
+        <button 
+          id="copy-msg-btn" 
+          type="button"
+          class="px-4 py-3 rounded-xl bg-beige-100 hover:bg-beige-200 text-beige-900 border border-beige-300 text-sm font-medium transition active:scale-95 cursor-pointer"
+        >
+          💬 Copy kèm lời mời
+        </button>
+        <a 
+          id="preview-link-btn" 
+          href="./index.html" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="px-4 py-3 rounded-xl bg-white hover:bg-beige-50 text-beige-800 border border-beige-300 text-sm font-medium text-center transition"
+        >
+          👁️ Xem thử thiệp
+        </a>
+      </div>
+
+      <!-- Thông báo trạng thái copy -->
+      <p id="copy-feedback" class="hidden text-center text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3 font-medium"></p>
+    </div>
+
+    <!-- Lịch sử các link vừa tạo (lưu trên trình duyệt của bạn) -->
+    <div class="mt-8 bg-white/90 rounded-3xl border border-beige-200 shadow-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif text-xl font-bold text-beige-900">Danh sách đã tạo gần đây</h2>
+        <button id="clear-history-btn" type="button" class="text-xs text-beige-600 hover:text-rose-600 transition cursor-pointer">
+          Xóa tất cả
+        </button>
+      </div>
+      <div id="history-list" class="space-y-2.5 text-sm">
+        <p class="text-beige-500 italic text-xs">Chưa có khách mời nào được lưu. Khi bạn bấm Sao chép, tên khách sẽ tự lưu lại ở đây để tiện kiểm tra.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-6">
+      <a href="./index.html" class="text-xs text-beige-700 hover:text-beige-900 underline underline-offset-4">
+        ← Quay về trang mở đầu thiệp cưới
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const guestInput = document.getElementById('guest-name-input');
+    const previewName = document.getElementById('preview-name');
+    const generatedUrlInput = document.getElementById('generated-url');
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+    const copyMsgBtn = document.getElementById('copy-msg-btn');
+    const previewLinkBtn = document.getElementById('preview-link-btn');
+    const copyFeedback = document.getElementById('copy-feedback');
+    const historyList = document.getElementById('history-list');
+    const clearHistoryBtn = document.getElementById('clear-history-btn');
+
+    const STORAGE_KEY = 'weddingInviteHistory';
+
+    function buildInviteUrl(name) {
+      const baseUrl = new URL('./index.html', window.location.href);
+      if (name) {
+        baseUrl.searchParams.set('to', name);
+      }
+      return baseUrl.toString();
+    }
+
+    function updatePreview() {
+      const name = guestInput.value.trim();
+      const url = buildInviteUrl(name);
+      previewName.textContent = name || 'Quý Khách';
+      generatedUrlInput.value = url;
+      previewLinkBtn.href = url;
+    }
+
+    function showFeedback(message) {
+      copyFeedback.textContent = message;
+      copyFeedback.classList.remove('hidden');
+      clearTimeout(window._fbTimer);
+      window._fbTimer = setTimeout(() => {
+        copyFeedback.classList.add('hidden');
+      }, 3000);
+    }
+
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(name, url) {
+      if (!name) return;
+      const list = getHistory().filter((item) => item.name !== name);
+      list.unshift({ name, url });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+      } catch (e) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      if (!list.length) {
+        historyList.innerHTML = `<p class="text-beige-500 italic text-xs">Chưa có khách mời nào được lưu. Khi bạn bấm Sao chép, tên khách sẽ tự lưu lại ở đây để tiện kiểm tra.</p>`;
+        return;
+      }
+
+      historyList.innerHTML = '';
+      list.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl bg-beige-50/80 border border-beige-200';
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+        const title = document.createElement('p');
+        title.className = 'font-medium text-beige-900 truncate';
+        title.textContent = item.name;
+        const linkText = document.createElement('p');
+        linkText.className = 'text-[11px] text-beige-600 font-mono truncate';
+        linkText.textContent = item.url;
+        info.appendChild(title);
+        info.appendChild(linkText);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'px-3 py-1.5 rounded-lg bg-white hover:bg-beige-100 border border-beige-300 text-xs text-beige-800 flex-shrink-0 transition cursor-pointer';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(item.url);
+            showFeedback(`✓ Đã sao chép lại link mời cho "${item.name}"`);
+          } catch (e) {}
+        });
+
+        row.appendChild(info);
+        row.appendChild(copyBtn);
+        historyList.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll('.prefix-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const prefix = btn.getAttribute('data-prefix') || '';
+        const current = guestInput.value.trimStart();
+        if (!current.startsWith(prefix.trim())) {
+          guestInput.value = prefix + current;
+        }
+        guestInput.focus();
+        updatePreview();
+      });
+    });
+
+    guestInput.addEventListener('input', updatePreview);
+
+    copyLinkBtn.addEventListener('click', async () => {
+      const name = guestInput.value.trim();
+      const url = buildInviteUrl(name);
+      try {
+        await navigator.clipboard.writeText(url);
+        saveHistory(name, url);
+        showFeedback(name ? `✓ Đã sao chép link mời gửi "${name}"!` : '✓ Đã sao chép link thiệp chung!');
+      } catch (e) {
+        generatedUrlInput.select();
+      }
+    });
+
+    copyMsgBtn.addEventListener('click', async () => {
+      const name = guestInput.value.trim();
+      const url = buildInviteUrl(name);
+      const greeting = name || 'bạn';
+      const fullMessage = `Trân trọng kính mời ${greeting} đến chung vui cùng Anh Nghĩa & Ngọc Lam trong ngày trọng đại (Chủ Nhật, 27/12/2026). Xem thiệp mời tại đây nhé:\n${url}`;
+      try {
+        await navigator.clipboard.writeText(fullMessage);
+        saveHistory(name, url);
+        showFeedback(`✓ Đã sao chép lời mời kèm link cho "${greeting}"!`);
+      } catch (e) {
+        alert(fullMessage);
+      }
+    });
+
+    clearHistoryBtn.addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderHistory();
+    });
+
+    updatePreview();
+    renderHistory();
+  </script>
+</body>
+</html>
