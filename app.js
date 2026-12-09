@@ -49,14 +49,14 @@ form.addEventListener("submit", async (e) => {
       clearTimeout(successTimer);
       successTimer = setTimeout(() => {
         successMsg.classList.add("hidden");
-      }, 5000);
+      }, 3500);
     }
   } catch (error) {
     console.error("Lỗi khi gửi:", error);
     alert("Không thể gửi lời chúc lúc này, bạn thử lại nhé!");
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = "✨ Gửi Lời Chúc Yêu Thương";
+    submitBtn.textContent = "Gửi Lời Chúc Yêu Thương";
   }
 });
 
