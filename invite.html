@@ -57,15 +57,42 @@
   <div class="max-w-2xl mx-auto">
     <!-- Header -->
     <div class="text-center mb-8">
-      <p class="font-script text-3xl sm:text-4xl text-beige-600">Anh Nghĩa &amp; Ngọc Lam</p>
+      <p class="font-script text-3xl sm:text-4xl text-beige-600">Ngọc Lam &amp; Anh Nghĩa</p>
       <h1 class="text-3xl sm:text-4xl font-serif font-bold text-beige-900 mt-1">Tạo Link Thiệp Mời Cá Nhân Hóa</h1>
       <p class="text-beige-700 text-sm mt-2">
-        Nhập tên khách mời bên dưới để tạo đường link có ghi sẵn tên người nhận trên phong bì &amp; thiệp cưới
+        Chọn nhà mời và nhập tên khách để tạo đường link ghi sẵn tên người nhận trên phong bì &amp; thiệp cưới
       </p>
     </div>
 
     <!-- Card Tạo Link -->
     <div class="bg-white/95 backdrop-blur-sm rounded-3xl border border-beige-300 shadow-lg p-6 sm:p-8 space-y-6">
+
+      <!-- Chọn Thiệp Nhà Gái / Nhà Trai -->
+      <div>
+        <span class="block text-sm font-medium text-beige-900 mb-2">
+          Chọn mẫu thiệp mời *
+        </span>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            class="side-btn p-3.5 rounded-2xl border-2 border-beige-600 bg-beige-100/80 text-left transition cursor-pointer"
+            data-side="nha-gai"
+            aria-pressed="true"
+          >
+            <span class="block text-[11px] uppercase tracking-widest text-beige-600 font-semibold">Lễ Vu Quy</span>
+            <strong class="block font-serif text-lg text-beige-900 mt-0.5">Nhà Gái</strong>
+          </button>
+          <button
+            type="button"
+            class="side-btn p-3.5 rounded-2xl border-2 border-beige-200 bg-beige-50/70 hover:border-beige-300 text-left transition cursor-pointer"
+            data-side="nha-trai"
+            aria-pressed="false"
+          >
+            <span class="block text-[11px] uppercase tracking-widest text-beige-600 font-semibold">Lễ Thành Hôn</span>
+            <strong class="block font-serif text-lg text-beige-900 mt-0.5">Nhà Trai</strong>
+          </button>
+        </div>
+      </div>
       
       <!-- Ô nhập tên khách mời -->
       <div>
@@ -94,7 +121,7 @@
 
       <!-- Xem trước cách hiển thị trên thiệp -->
       <div class="bg-beige-50 rounded-2xl border border-dashed border-beige-400 p-4 text-center">
-        <span class="text-[11px] uppercase tracking-widest text-beige-500 block">Hiển thị trên phong bì &amp; thiệp</span>
+        <span id="preview-side-label" class="text-[11px] uppercase tracking-widest text-beige-500 block">Hiển thị trên thiệp Nhà Gái (Lễ Vu Quy)</span>
         <p class="font-serif text-lg sm:text-xl text-beige-900 mt-1">
           Trân trọng kính mời: <strong id="preview-name" class="text-beige-700">Quý Khách</strong>
         </p>
@@ -120,23 +147,23 @@
           type="button"
           class="px-4 py-3 rounded-xl bg-beige-600 hover:bg-beige-700 text-white text-sm font-medium shadow-sm transition active:scale-95 cursor-pointer"
         >
-          📋 Sao chép Link
+          Sao chép Link
         </button>
         <button 
           id="copy-msg-btn" 
           type="button"
           class="px-4 py-3 rounded-xl bg-beige-100 hover:bg-beige-200 text-beige-900 border border-beige-300 text-sm font-medium transition active:scale-95 cursor-pointer"
         >
-          💬 Copy kèm lời mời
+          Copy kèm lời mời
         </button>
         <a 
           id="preview-link-btn" 
-          href="./index.html" 
+          href="./nha-gai/index.html" 
           target="_blank" 
           rel="noopener noreferrer"
           class="px-4 py-3 rounded-xl bg-white hover:bg-beige-50 text-beige-800 border border-beige-300 text-sm font-medium text-center transition"
         >
-          👁️ Xem thử thiệp
+          Xem thử thiệp
         </a>
       </div>
 
@@ -167,6 +194,7 @@
   <script>
     const guestInput = document.getElementById('guest-name-input');
     const previewName = document.getElementById('preview-name');
+    const previewSideLabel = document.getElementById('preview-side-label');
     const generatedUrlInput = document.getElementById('generated-url');
     const copyLinkBtn = document.getElementById('copy-link-btn');
     const copyMsgBtn = document.getElementById('copy-msg-btn');
@@ -174,24 +202,66 @@
     const copyFeedback = document.getElementById('copy-feedback');
     const historyList = document.getElementById('history-list');
     const clearHistoryBtn = document.getElementById('clear-history-btn');
+    const sideButtons = document.querySelectorAll('.side-btn');
 
     const STORAGE_KEY = 'weddingInviteHistory';
+    const SIDE_META = {
+      'nha-gai': {
+        label: 'Nhà Gái',
+        preview: 'Hiển thị trên thiệp Nhà Gái (Lễ Vu Quy)',
+        path: './nha-gai/index.html',
+        inviteText: (greeting, url) =>
+          `Trân trọng kính mời ${greeting} tới dự tiệc cưới mừng Lễ Vu Quy của Ngọc Lam & Anh Nghĩa (Chủ Nhật, 27/12/2026). Xem thiệp mời tại đây nhé:\n${url}`
+      },
+      'nha-trai': {
+        label: 'Nhà Trai',
+        preview: 'Hiển thị trên thiệp Nhà Trai (Lễ Thành Hôn)',
+        path: './nha-trai/index.html',
+        inviteText: (greeting, url) =>
+          `Trân trọng kính mời ${greeting} tới dự tiệc cưới mừng Lễ Thành Hôn của Anh Nghĩa & Ngọc Lam (Chủ Nhật, 27/12/2026). Xem thiệp mời tại đây nhé:\n${url}`
+      }
+    };
 
-    function buildInviteUrl(name) {
-      const baseUrl = new URL('./index.html', window.location.href);
+    let selectedSide = 'nha-gai';
+
+    function buildInviteUrl(name, side = selectedSide) {
+      const meta = SIDE_META[side] || SIDE_META['nha-gai'];
+      const baseUrl = new URL(meta.path, window.location.href);
       if (name) {
         baseUrl.searchParams.set('to', name);
       }
       return baseUrl.toString();
     }
 
+    function syncSideButtons() {
+      sideButtons.forEach((btn) => {
+        const isActive = btn.getAttribute('data-side') === selectedSide;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('border-beige-600', isActive);
+        btn.classList.toggle('bg-beige-100/80', isActive);
+        btn.classList.toggle('border-beige-200', !isActive);
+        btn.classList.toggle('bg-beige-50/70', !isActive);
+      });
+      if (previewSideLabel) {
+        previewSideLabel.textContent = SIDE_META[selectedSide].preview;
+      }
+    }
+
     function updatePreview() {
       const name = guestInput.value.trim();
-      const url = buildInviteUrl(name);
+      const url = buildInviteUrl(name, selectedSide);
       previewName.textContent = name || 'Quý Khách';
       generatedUrlInput.value = url;
       previewLinkBtn.href = url;
     }
+
+    sideButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSide = btn.getAttribute('data-side') || 'nha-gai';
+        syncSideButtons();
+        updatePreview();
+      });
+    });
 
     function showFeedback(message) {
       copyFeedback.textContent = message;
@@ -210,12 +280,12 @@
       }
     }
 
-    function saveHistory(name, url) {
+    function saveHistory(name, side, url) {
       if (!name) return;
-      const list = getHistory().filter((item) => item.name !== name);
-      list.unshift({ name, url });
+      const list = getHistory().filter((item) => !(item.name === name && item.side === side));
+      list.unshift({ name, side, url });
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 40)));
       } catch (e) {}
       renderHistory();
     }
@@ -229,18 +299,28 @@
 
       historyList.innerHTML = '';
       list.forEach((item) => {
+        const sideInfo = SIDE_META[item.side] || SIDE_META['nha-gai'];
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl bg-beige-50/80 border border-beige-200';
 
         const info = document.createElement('div');
         info.className = 'min-w-0 flex-1';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'flex items-center gap-2';
+        const sideTag = document.createElement('span');
+        sideTag.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-beige-200 text-beige-800 flex-shrink-0';
+        sideTag.textContent = sideInfo.label;
         const title = document.createElement('p');
         title.className = 'font-medium text-beige-900 truncate';
         title.textContent = item.name;
+        titleRow.appendChild(sideTag);
+        titleRow.appendChild(title);
+
         const linkText = document.createElement('p');
-        linkText.className = 'text-[11px] text-beige-600 font-mono truncate';
+        linkText.className = 'text-[11px] text-beige-600 font-mono truncate mt-0.5';
         linkText.textContent = item.url;
-        info.appendChild(title);
+        info.appendChild(titleRow);
         info.appendChild(linkText);
 
         const copyBtn = document.createElement('button');
@@ -250,7 +330,7 @@
         copyBtn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(item.url);
-            showFeedback(`✓ Đã sao chép lại link mời cho "${item.name}"`);
+            showFeedback(`✓ Đã sao chép lại link ${sideInfo.label} cho "${item.name}"`);
           } catch (e) {}
         });
 
@@ -276,11 +356,12 @@
 
     copyLinkBtn.addEventListener('click', async () => {
       const name = guestInput.value.trim();
-      const url = buildInviteUrl(name);
+      const url = buildInviteUrl(name, selectedSide);
+      const sideLabel = SIDE_META[selectedSide].label;
       try {
         await navigator.clipboard.writeText(url);
-        saveHistory(name, url);
-        showFeedback(name ? `✓ Đã sao chép link mời gửi "${name}"!` : '✓ Đã sao chép link thiệp chung!');
+        saveHistory(name, selectedSide, url);
+        showFeedback(name ? `✓ Đã sao chép link ${sideLabel} gửi "${name}"!` : `✓ Đã sao chép link thiệp chung ${sideLabel}!`);
       } catch (e) {
         generatedUrlInput.select();
       }
@@ -288,13 +369,14 @@
 
     copyMsgBtn.addEventListener('click', async () => {
       const name = guestInput.value.trim();
-      const url = buildInviteUrl(name);
+      const url = buildInviteUrl(name, selectedSide);
       const greeting = name || 'bạn';
-      const fullMessage = `Trân trọng kính mời ${greeting} đến chung vui cùng Anh Nghĩa & Ngọc Lam trong ngày trọng đại (Chủ Nhật, 27/12/2026). Xem thiệp mời tại đây nhé:\n${url}`;
+      const meta = SIDE_META[selectedSide];
+      const fullMessage = meta.inviteText(greeting, url);
       try {
         await navigator.clipboard.writeText(fullMessage);
-        saveHistory(name, url);
-        showFeedback(`✓ Đã sao chép lời mời kèm link cho "${greeting}"!`);
+        saveHistory(name, selectedSide, url);
+        showFeedback(`✓ Đã sao chép lời mời (${meta.label}) kèm link cho "${greeting}"!`);
       } catch (e) {
         alert(fullMessage);
       }
@@ -305,6 +387,7 @@
       renderHistory();
     });
 
+    syncSideButtons();
     updatePreview();
     renderHistory();
   </script>
