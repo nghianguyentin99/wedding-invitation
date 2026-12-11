@@ -681,95 +681,87 @@
        1. CINEMATIC HERO SECTION CỐ ĐỊNH (CURTAIN REVEAL)
        Ảnh mở đầu giữ nguyên vị trí, phần nội dung bên dưới trượt lên che dần
   ====================================================================== -->
-  <header id="hero-sticky" class="fixed inset-0 h-screen w-full z-0 flex flex-col justify-between overflow-hidden bg-stone-900 text-white">
+  <header id="hero-sticky" class="fixed inset-0 h-[100dvh] min-h-[540px] w-full z-0 flex flex-col justify-between overflow-hidden bg-stone-900 text-white">
     <!-- Ảnh nền Cinematic với hiệu ứng Ken Burns -->
     <div class="absolute inset-0 z-0 overflow-hidden">
       <img 
         src="../Images/web/ky-niem-1.jpg" 
-        alt="Ngọc Lam và Anh Nghĩa nắm tay nhau" 
+        alt="Anh Nghĩa và Ngọc Lam nắm tay nhau" 
         fetchpriority="high"
-        class="w-full h-full object-cover object-[center_65%] animate-ken-burns brightness-95 contrast-[1.03]"
+        class="w-full h-full object-cover object-[center_62%] animate-ken-burns brightness-95 contrast-[1.03]"
       />
-      <!-- Lớp phủ ánh sáng điện ảnh -->
-      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/75"></div>
+      <!-- Lớp phủ ánh sáng điện ảnh giúp chữ nổi bật trên mọi màn hình -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80"></div>
       <div class="absolute inset-0 bg-[#B5966D]/15 mix-blend-overlay"></div>
       <div id="hero-scroll-dim" class="absolute inset-0 bg-black/0 pointer-events-none"></div>
     </div>
 
-    <!-- Thanh tiêu đề Cinematic phía trên -->
-    <div class="relative z-10 pt-8 md:pt-12 px-4 text-center">
-      <div class="inline-flex items-center gap-3 px-5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/25 text-beige-100 text-[11px] uppercase tracking-[0.3em]">
-        <span>✦</span> Lễ Thành Hôn • 27 . 12 . 2026 <span>✦</span>
+    <!-- Thanh tiêu đề phía trên (luôn gọn 1 dòng trên cả điện thoại hẹp) -->
+    <div class="relative z-10 pt-5 sm:pt-9 md:pt-12 px-4 text-center">
+      <div class="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/25 text-beige-100 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.3em] whitespace-nowrap">
+        <span>✦</span> Lễ Thành Hôn • 27.12.2026 <span>✦</span>
       </div>
-      <p class="font-script text-3xl md:text-4xl text-beige-200 mt-3 drop-shadow">Chúng Mình Về Chung Một Nhà</p>
+      <p class="font-script text-[clamp(1.65rem,6.5vw,2.5rem)] text-beige-200 mt-2 sm:mt-3 leading-snug drop-shadow">Chúng Mình Về Chung Một Nhà</p>
     </div>
 
-    <!-- Khu vực trung tâm: BẢN NHÀ TRAI -> CHÚ RỂ BÊN TRÁI, CÔ DÂU BÊN PHẢI -->
-    <div id="hero-inner-center" class="relative z-10 my-auto w-full max-w-6xl mx-auto px-4 sm:px-8 md:px-12 py-12">
-      <div class="grid grid-cols-2 items-center gap-2 sm:gap-8 relative">
-
-        <!-- BÊN TRÁI: CHÚ RỂ ANH NGHĨA -->
-        <div class="text-left sm:pl-4 md:pl-8">
-          <div class="inline-block bg-black/35 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 sm:px-7 sm:py-5 shadow-2xl">
-            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.3em] text-beige-300 mb-1">
-              Chú Rể
-            </span>
-            <h1 class="text-2xl sm:text-4xl md:text-6xl font-serif font-semibold text-white tracking-wide whitespace-nowrap drop-shadow-md">
-              Anh Nghĩa
-            </h1>
-            <div class="mt-2 flex items-center gap-2 text-beige-200/90 text-xs font-serif italic">
-              <span>Bàn tay nắm chặt</span>
-              <span class="h-[1px] w-8 sm:w-14 bg-beige-300/70"></span>
-            </div>
+    <!-- Khu vực trung tâm: BẢN NHÀ TRAI — 2 khung kính mờ cân đối (Dọc trên mobile, Ngang 2 bên trên tablet/desktop) -->
+    <div id="hero-inner-center" class="relative z-10 my-auto w-full max-w-5xl mx-auto px-5 sm:px-8 py-3 sm:py-8">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-2.5 sm:gap-4 md:gap-7">
+        <!-- KHUNG 1: CHÚ RỂ -->
+        <div class="w-full max-w-[260px] sm:max-w-[300px] md:w-[320px] bg-black/35 backdrop-blur-md border border-white/25 rounded-2xl px-5 py-3 sm:px-7 sm:py-5 shadow-2xl text-center md:text-left">
+          <span class="block text-[10px] sm:text-xs uppercase tracking-[0.28em] text-beige-200/90 mb-0.5 sm:mb-1">
+            Chú Rể
+          </span>
+          <h1 class="text-[clamp(1.75rem,7.5vw,3.15rem)] font-serif font-semibold text-white tracking-wide leading-tight whitespace-nowrap drop-shadow-md">
+            Anh Nghĩa
+          </h1>
+          <div class="hidden sm:flex items-center justify-center md:justify-start gap-2 mt-2 text-beige-200/90 text-xs font-serif italic">
+            <span>Bàn tay nắm chặt</span>
+            <span class="h-[1px] w-10 bg-beige-300/70"></span>
           </div>
         </div>
 
-        <!-- ĐIỂM GIAO GIỮA HAI BÀN TAY NẮM NHAU -->
-        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center pointer-events-none">
-          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-beige-100/20 backdrop-blur-md border border-white/40 flex items-center justify-center shadow-lg">
-            <span class="font-script text-2xl sm:text-4xl text-beige-100 leading-none">&amp;</span>
-          </div>
+        <!-- Ký hiệu & ở chính giữa -->
+        <div class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-white/15 backdrop-blur-md border border-white/40 flex items-center justify-center shadow-lg flex-shrink-0">
+          <span class="font-script text-2xl sm:text-3xl md:text-4xl text-beige-100 leading-none">&amp;</span>
         </div>
 
-        <!-- BÊN PHẢI: CÔ DÂU NGỌC LAM -->
-        <div class="text-right sm:pr-4 md:pr-8">
-          <div class="inline-block bg-black/35 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 sm:px-7 sm:py-5 shadow-2xl">
-            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.3em] text-beige-300 mb-1">
-              Cô Dâu
-            </span>
-            <h1 class="text-2xl sm:text-4xl md:text-6xl font-serif font-semibold text-white tracking-wide whitespace-nowrap drop-shadow-md">
-              Ngọc Lam
-            </h1>
-            <div class="mt-2 flex items-center justify-end gap-2 text-beige-200/90 text-xs font-serif italic">
-              <span class="h-[1px] w-8 sm:w-14 bg-beige-300/70"></span>
-              <span>Đi hết trăm năm</span>
-            </div>
+        <!-- KHUNG 2: CÔ DÂU -->
+        <div class="w-full max-w-[260px] sm:max-w-[300px] md:w-[320px] bg-black/35 backdrop-blur-md border border-white/25 rounded-2xl px-5 py-3 sm:px-7 sm:py-5 shadow-2xl text-center md:text-right">
+          <span class="block text-[10px] sm:text-xs uppercase tracking-[0.28em] text-beige-200/90 mb-0.5 sm:mb-1">
+            Cô Dâu
+          </span>
+          <h1 class="text-[clamp(1.75rem,7.5vw,3.15rem)] font-serif font-semibold text-white tracking-wide leading-tight whitespace-nowrap drop-shadow-md">
+            Ngọc Lam
+          </h1>
+          <div class="hidden sm:flex items-center justify-center md:justify-end gap-2 mt-2 text-beige-200/90 text-xs font-serif italic">
+            <span class="h-[1px] w-10 bg-beige-300/70"></span>
+            <span>Đi hết trăm năm</span>
           </div>
         </div>
-
       </div>
     </div>
 
-    <!-- Chân trang Hero -->
-    <div class="relative z-10 pb-8 md:pb-10 px-4 text-center">
-      <p class="text-beige-100/95 font-serif italic text-base sm:text-xl max-w-xl mx-auto tracking-wide drop-shadow">
+    <!-- Chân trang Hero (thu gọn đệm trên mobile để không bị cắt trên Zalo/Safari) -->
+    <div class="relative z-10 pb-6 sm:pb-9 md:pb-10 px-5 text-center">
+      <p class="text-beige-100/95 font-serif italic text-[13px] sm:text-lg max-w-lg mx-auto leading-relaxed drop-shadow">
         “Từ khoảnh khắc hai bàn tay đan vào nhau, mọi hành trình phía trước đều có tên là Hạnh Phúc.”
       </p>
-      <p class="text-beige-300 text-xs uppercase tracking-[0.35em] mt-2">
+      <p class="text-beige-300 text-[10px] sm:text-xs uppercase tracking-[0.26em] sm:tracking-[0.35em] mt-2">
         Chủ Nhật • 27 . 12 . 2026
       </p>
 
-      <a href="#prologue" class="mt-5 inline-flex flex-col items-center text-beige-200 hover:text-white transition group cursor-pointer">
-        <span class="text-[11px] uppercase tracking-[0.25em] mb-1.5 opacity-85">Cuộn xuống mở thiệp</span>
-        <span class="w-6 h-10 rounded-full border border-beige-200/60 flex items-start justify-center p-1">
-          <span class="w-1.5 h-2 bg-beige-100 rounded-full animate-bounce"></span>
+      <a href="#prologue" class="mt-3 sm:mt-5 inline-flex flex-col items-center text-beige-200 hover:text-white transition group cursor-pointer">
+        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] mb-1 opacity-85">Cuộn xuống mở thiệp</span>
+        <span class="w-5 h-8 sm:w-6 sm:h-9 rounded-full border border-beige-200/60 flex items-start justify-center p-1">
+          <span class="w-1 h-1.5 sm:w-1.5 sm:h-2 bg-beige-100 rounded-full animate-bounce"></span>
         </span>
       </a>
     </div>
   </header>
 
-  <!-- Khoảng đệm 100vh để giữ không gian cho ảnh Hero cố định phía dưới -->
-  <div class="h-screen w-full pointer-events-none" aria-hidden="true"></div>
+  <!-- Khoảng đệm 100dvh đồng bộ chiều cao Hero -->
+  <div class="h-[100dvh] min-h-[540px] w-full pointer-events-none" aria-hidden="true"></div>
 
   <!-- =====================================================================
        KHỐI NỘI DUNG CHÍNH TRƯỢT LÊN CHE DẦN ẢNH MỞ ĐẦU
@@ -872,8 +864,8 @@
 
           <div class="col-span-6 sm:col-span-7 text-left pl-1 sm:pl-2">
             <span class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-terra-600 font-semibold block">Chú Rể</span>
-            <h3 class="font-script text-3xl sm:text-5xl text-beige-900 mt-0.5 leading-tight whitespace-nowrap">Anh Nghĩa</h3>
-            <p class="font-serif text-sm sm:text-lg font-semibold text-beige-800 mt-0.5">Phạm Anh Nghĩa</p>
+            <h3 class="font-script text-[clamp(1.65rem,6.8vw,3rem)] text-beige-900 mt-0.5 leading-tight whitespace-nowrap">Anh Nghĩa</h3>
+            <p class="font-serif text-[13px] sm:text-lg font-semibold text-beige-800 mt-0.5">Phạm Anh Nghĩa</p>
             <div class="w-8 sm:w-12 h-[1px] bg-beige-400 my-2.5 sm:my-4"></div>
             <p class="text-beige-700 text-xs sm:text-sm md:text-base leading-relaxed font-light max-w-md">
               Chàng trai chân thành, điềm đạm và luôn đặt gia đình ở vị trí quan trọng nhất — điểm tựa bình yên nhất cho người mình thương.
@@ -897,8 +889,8 @@
         <div class="grid grid-cols-12 gap-4 sm:gap-8 md:gap-10 items-center" data-reveal="fade-up">
           <div class="col-span-6 sm:col-span-7 text-right pr-1 sm:pr-2">
             <span class="text-[10px] sm:text-xs uppercase tracking-[0.24em] text-terra-600 font-semibold block">Cô Dâu</span>
-            <h3 class="font-script text-3xl sm:text-5xl text-beige-900 mt-0.5 leading-tight whitespace-nowrap">Ngọc Lam</h3>
-            <p class="font-serif text-sm sm:text-lg font-semibold text-beige-800 mt-0.5">Nguyễn Ngọc Lam</p>
+            <h3 class="font-script text-[clamp(1.65rem,6.8vw,3rem)] text-beige-900 mt-0.5 leading-tight whitespace-nowrap">Ngọc Lam</h3>
+            <p class="font-serif text-[13px] sm:text-lg font-semibold text-beige-800 mt-0.5">Nguyễn Ngọc Lam</p>
             <div class="w-8 sm:w-12 h-[1px] bg-beige-400 my-2.5 sm:my-4 ml-auto"></div>
             <p class="text-beige-700 text-xs sm:text-sm md:text-base leading-relaxed font-light max-w-md ml-auto">
               Cô gái dịu dàng, ấm áp với nụ cười trong trẻo — luôn tin rằng hạnh phúc nằm ở những điều bình dị bên người thương.
@@ -927,7 +919,7 @@
     ====================================================================== -->
     <section id="invitation-card" class="relative py-16 sm:py-20 px-4 sm:px-6 border-t border-beige-200">
       <div class="max-w-lg mx-auto" data-reveal="zoom-in">
-        <div class="paper-card px-7 pt-14 pb-11 sm:px-12 sm:pt-16 sm:pb-14 text-center">
+        <div class="paper-card px-5 pt-12 pb-10 sm:px-12 sm:pt-16 sm:pb-14 text-center">
           <!-- Chữ lồng chìm phía sau tạo chiều sâu kiểu thiệp in cao cấp -->
           <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex items-center justify-center">
             <span class="font-script text-[8.5rem] sm:text-[10.5rem] text-beige-400/[0.11] leading-none -translate-y-4">
@@ -1216,7 +1208,7 @@
             <!-- Lớp nền chính ảnh đó làm mờ nghệ thuật đồng bộ tông màu -->
             <img
               id="gallery-blur-bg"
-              src="../Images/web/ky-niem-14.jpg"
+              src="../Images/web/ky-niem-15.jpg"
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -1228,7 +1220,7 @@
             <div class="relative z-10 w-full h-full flex items-center justify-center p-3 sm:p-5">
               <img
                 id="gallery-main-img"
-                src="../Images/web/ky-niem-14.jpg"
+                src="../Images/web/ky-niem-15.jpg"
                 alt="Khoảnh khắc của chúng tôi"
                 decoding="async"
                 class="max-h-full max-w-full w-auto h-auto object-contain rounded-xl shadow-[0_22px_45px_rgba(0,0,0,0.45)] ring-1 ring-white/25 transition-all duration-500 ease-out cursor-pointer"
@@ -1236,7 +1228,7 @@
             </div>
 
             <!-- Bộ đếm ảnh nhỏ gọn ở góc dưới trái -->
-            <span id="gallery-counter" class="absolute bottom-3.5 left-3.5 z-20 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-[11px] uppercase tracking-[0.2em] text-beige-100 pointer-events-none">01 / 07</span>
+            <span id="gallery-counter" class="absolute bottom-3.5 left-3.5 z-20 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-[11px] uppercase tracking-[0.2em] text-beige-100 pointer-events-none">01 / 12</span>
 
             <!-- Nút điều hướng Trái / Phải -->
             <button
@@ -1518,7 +1510,7 @@
 
   <!-- LIGHTBOX XEM ẢNH PHÓNG TO KÈM ĐIỀU HƯỚNG TRÁI / PHẢI -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 backdrop-blur-sm p-4">
-    <span id="lightbox-counter" class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-beige-100 text-xs tracking-[0.2em]">01 / 07</span>
+    <span id="lightbox-counter" class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-beige-100 text-xs tracking-[0.2em]">01 / 12</span>
     <button id="lightbox-close" type="button" aria-label="Đóng xem ảnh" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl flex items-center justify-center transition cursor-pointer">
       ✕
     </button>
@@ -1624,14 +1616,14 @@
     id="music-toggle-btn" 
     type="button"
     aria-label="Bật hoặc tắt nhạc nền"
-    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-white/90 backdrop-blur-md border border-beige-300 shadow-lg hover:shadow-xl text-beige-900 transition-all duration-300 cursor-pointer active:scale-95"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2.5 p-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full bg-white/90 backdrop-blur-md border border-beige-300 shadow-lg hover:shadow-xl text-beige-900 transition-all duration-300 cursor-pointer active:scale-95"
   >
     <span id="music-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-beige-700 via-beige-500 to-beige-300 text-white flex items-center justify-center shadow-inner text-base font-serif animate-spin" style="animation-duration: 6s; animation-play-state: paused;">
       ♪
     </span>
-    <span class="text-left leading-tight">
+    <span class="hidden sm:block text-left leading-tight">
       <span id="music-status-text" class="block text-[11px] font-semibold text-beige-900">Bật nhạc</span>
-      <span class="block text-[10px] text-beige-600 hidden sm:block">Ngày Đầu Tiên</span>
+      <span class="block text-[10px] text-beige-600">Ngày Đầu Tiên</span>
     </span>
   </button>
 
@@ -1716,13 +1708,18 @@
     // 3. GALLERY KHUNG RỘNG + NỀN MỜ NGHỆ THUẬT (KIỂU APPLE PHOTOS) & LIGHTBOX
     // =====================================================================
     const GALLERY_PHOTOS = [
-      '../Images/web/ky-niem-14.jpg',
       '../Images/web/ky-niem-15.jpg',
-      '../Images/web/ky-niem-17.jpg',
-      '../Images/web/ky-niem-18.jpg',
-      '../Images/web/ky-niem-19.jpg',
-      '../Images/web/ky-niem-20.jpg',
-      '../Images/web/ky-niem-21.jpg'
+      '../Images/web/ky-niem-22.jpg',
+      '../Images/web/ky-niem-23.jpg',
+      '../Images/web/ky-niem-24.jpg',
+      '../Images/web/ky-niem-25.jpg',
+      '../Images/web/ky-niem-26.jpg',
+      '../Images/web/ky-niem-27.jpg',
+      '../Images/web/ky-niem-28.jpg',
+      '../Images/web/ky-niem-29.jpg',
+      '../Images/web/ky-niem-30.jpg',
+      '../Images/web/ky-niem-31.jpg',
+      '../Images/web/ky-niem-32.jpg'
     ];
 
     const galleryStage = document.getElementById('gallery-stage');
